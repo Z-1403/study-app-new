@@ -1,0 +1,227 @@
+/* ==========================================================================
+   DESK CLOCK OVERLAY, OLED BLACKOUT MODE & TOAST NOTIFICATIONS
+   ========================================================================== */
+
+/* Auto-Hiding Desk Clock Overlay */
+#clockView {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  text-align: center;
+}
+body[data-mode="clock"] #clockView { display: flex; }
+
+.clock-date {
+  font-size: clamp(0.86rem, 1.4vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  transition: opacity 0.45s ease;
+}
+.clock-time {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  line-height: 0.94;
+  user-select: none;
+}
+.clock-hm { font-size: clamp(82px, 19vw, 196px); font-weight: 700; letter-spacing: -0.045em; }
+.clock-ss { font-size: clamp(44px, 9vw, 94px); font-weight: 600; color: var(--text-2); opacity: 0.8; display: none; }
+#clockView.show-sec .clock-ss { display: inline; }
+.clock-ampm { font-size: clamp(22px, 3.4vw, 38px); font-weight: 700; color: var(--text-2); margin-left: 10px; }
+
+#clockView.glass-digits .clock-hm,
+#clockView.glass-digits .clock-ss,
+#clockView.glass-digits .clock-ampm {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.36) 55%, rgba(255, 255, 255, 0.84) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.60);
+  filter: drop-shadow(0 16px 32px rgba(20, 62, 115, 0.18));
+}
+body[data-theme="paper"] #clockView.glass-digits .clock-hm,
+body[data-theme="paper"] #clockView.glass-digits .clock-ss,
+body[data-theme="paper"] #clockView.glass-digits .clock-ampm {
+  background: linear-gradient(180deg, rgba(28, 25, 23, 0.86) 0%, rgba(28, 25, 23, 0.34) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px rgba(28, 25, 23, 0.28);
+}
+
+.clock-dock {
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  transition: opacity 0.45s ease;
+}
+.clock-pill {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.clock-pill:hover { color: var(--text-1); }
+
+body[data-mode="clock"].clock-idle .topbar,
+body[data-mode="clock"].clock-idle .clock-date,
+body[data-mode="clock"].clock-idle .clock-dock {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Optional Pure #000000 OLED Mode for Desk Clock */
+html.is-clock-black,
+html.is-clock-black body,
+body[data-mode="clock"].clock-black {
+  background: #000000 !important;
+  background-color: #000000 !important;
+}
+body[data-mode="clock"].clock-black #bgCanvas {
+  display: none !important;
+}
+body[data-mode="clock"].clock-black #clockView {
+  background: #000000 !important;
+}
+body[data-mode="clock"].clock-black .clock-hm {
+  color: #F3F4F6;
+}
+body[data-mode="clock"].clock-black .clock-date,
+body[data-mode="clock"].clock-black .clock-ss,
+body[data-mode="clock"].clock-black .clock-ampm {
+  color: #9CA3AF;
+}
+body[data-mode="clock"].clock-black #clockView.glass-digits .clock-hm,
+body[data-mode="clock"].clock-black #clockView.glass-digits .clock-ss,
+body[data-mode="clock"].clock-black #clockView.glass-digits .clock-ampm {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.36) 55%, rgba(255, 255, 255, 0.84) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.60);
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
+}
+body[data-mode="clock"].clock-black .clock-dock {
+  background: rgba(24, 26, 30, 0.90);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+body[data-mode="clock"].clock-black .clock-pill {
+  color: #9CA3AF;
+}
+body[data-mode="clock"].clock-black .clock-pill:hover,
+body[data-mode="clock"].clock-black .clock-pill.pill-blue {
+  color: #FFFFFF;
+}
+
+/* Pure #000000 OLED Blackout Overlay */
+html.is-blackout,
+html.is-blackout body,
+body[data-mode="blackout"] {
+  background: #000000 !important;
+  background-color: #000000 !important;
+}
+body[data-mode="blackout"] #bgCanvas {
+  display: none !important;
+}
+#blackoutView {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 200;
+  background: #000000 !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+body[data-mode="blackout"] #blackoutView { display: flex; }
+
+.bo-arc { width: min(290px, 68vw); height: min(290px, 68vw); transform: rotate(-90deg); pointer-events: none; }
+#blackoutView.style-bar .bo-arc { display: none; }
+.bo-track { fill: none; stroke: #14161A; stroke-width: 6; }
+.bo-fill { fill: none; stroke: #3b3f47; stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.25s linear; }
+
+.bo-bar-track {
+  display: none;
+  width: min(520px, 78vw);
+  height: 4px;
+  border-radius: 99px;
+  background: #14161A;
+  overflow: hidden;
+  pointer-events: none;
+}
+#blackoutView.style-bar .bo-bar-track { display: block; }
+.bo-bar-fill { height: 100%; width: 100%; background: #3b3f47; transition: width 0.25s linear; }
+
+.bo-dock {
+  position: fixed;
+  bottom: max(30px, env(safe-area-inset-bottom, 30px));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(24, 26, 30, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.bo-dock.visible { opacity: 1; pointer-events: auto; }
+.bo-btn {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: var(--r-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #9CA3AF;
+}
+.bo-btn.active { background: rgba(255, 255, 255, 0.14); color: #F3F4F6; }
+.bo-btn:hover { color: #FFFFFF; }
+.bo-sep { width: 1px; height: 15px; background: rgba(255, 255, 255, 0.14); }
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: max(22px, env(safe-area-inset-bottom, 22px));
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  padding: 9px 18px;
+  border-radius: var(--r-pill);
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 600;
+  z-index: 260;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s var(--spring);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+.toast-undo { color: #60A5FA; font-weight: 700; font-size: 0.82rem; padding: 2px 6px; }

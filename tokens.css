@@ -1,0 +1,332 @@
+/* ==========================================================================
+   DESIGN TOKENS & 4 THEMES (LIQUID GLASS, MIDNIGHT, GRAPHITE, PAPER)
+   ========================================================================== */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --r-panel: 28px;
+  --r-card: 18px;
+  --r-pop: 22px;
+  --r-pill: 9999px;
+
+  /* Accent Tokens */
+  --blue: #0A84FF;
+  --blue-hover: #0070E0;
+  --blue-grad: linear-gradient(180deg, #2C9BFF 0%, #0A84FF 100%);
+  --blue-glow: rgba(10, 132, 255, 0.32);
+  --emerald: #22C55E;
+  --emerald-hover: #16A34A;
+  --emerald-grad: linear-gradient(180deg, #34D399 0%, #16A34A 100%);
+  --emerald-glow: rgba(34, 197, 94, 0.28);
+  --emerald-soft-bg: rgba(34, 197, 94, 0.14);
+  --emerald-soft-border: rgba(52, 211, 153, 0.38);
+  --emerald-soft-text: #15803D;
+  --red: #FF3B30;
+
+  --accent: var(--blue);
+  --accent-hover: var(--blue-hover);
+  --accent-grad: var(--blue-grad);
+  --accent-glow: var(--blue-glow);
+
+  /* Neutral Base Tokens */
+  --bg-base: #89C3F4;
+  --bg-grad: linear-gradient(150deg, #89C3F4 0%, #B7DCFA 34%, #DEF0FD 66%, #A3D1F6 100%);
+  --text-1: #0F172A;
+  --text-2: #475569;
+  --text-3: #64748B;
+
+  --t1-bg: rgba(255, 255, 255, 0.62);
+  --t1-blur: blur(30px) saturate(175%);
+  --t1-bt: rgba(255, 255, 255, 0.90);
+  --t1-bl: rgba(255, 255, 255, 0.78);
+  --t1-br: rgba(255, 255, 255, 0.42);
+  --t1-bb: rgba(255, 255, 255, 0.42);
+  --t1-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.20) 46%, rgba(255, 255, 255, 0.62) 100%);
+  --t1-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 18px 44px rgba(15, 42, 82, 0.11), 0 2px 8px rgba(15, 42, 82, 0.05);
+
+  --t2-bg: rgba(255, 255, 255, 0.56);
+  --t2-hover: rgba(255, 255, 255, 0.74);
+  --t2-pop: rgba(248, 252, 255, 0.92);
+  --t2-thumb: rgba(255, 255, 255, 0.92);
+  --t2-thumb-border: rgba(255, 255, 255, 0.95);
+  --t2-blur: blur(26px) saturate(195%);
+  --t2-bt: rgba(255, 255, 255, 0.94);
+  --t2-bl: rgba(255, 255, 255, 0.78);
+  --t2-br: rgba(15, 23, 42, 0.07);
+  --t2-bb: rgba(15, 23, 42, 0.09);
+  --t2-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 26px rgba(15, 42, 82, 0.10), 0 2px 6px rgba(15, 42, 82, 0.05);
+  --pop-shadow: 0 24px 56px rgba(15, 42, 82, 0.18), 0 4px 14px rgba(15, 42, 82, 0.08);
+  --glint: rgba(255, 255, 255, 0.58);
+
+  --row-bg: rgba(255, 255, 255, 0.56);
+  --row-hover: rgba(255, 255, 255, 0.76);
+  --row-active-bg: rgba(0, 122, 255, 0.11);
+  --row-border: rgba(255, 255, 255, 0.78);
+  --composer-bg: rgba(255, 255, 255, 0.44);
+  --composer-border: rgba(255, 255, 255, 0.72);
+  --chip-bg: rgba(255, 255, 255, 0.62);
+  --chip-hover: rgba(255, 255, 255, 0.86);
+  --chip-border: rgba(15, 23, 42, 0.10);
+  --input-bg: rgba(255, 255, 255, 0.74);
+  --input-border: rgba(15, 23, 42, 0.12);
+  --hairline: rgba(15, 23, 42, 0.08);
+  --dial-track: rgba(15, 23, 42, 0.09);
+  --dial-tick: rgba(15, 23, 42, 0.18);
+  --dial-tick-maj: rgba(15, 23, 42, 0.38);
+
+  /* Layout Density */
+  --ws-gap: 16px;
+  --panel-pad: 20px;
+  --row-pad: 11px 13px;
+}
+
+body[data-density="classic"] {
+  --ws-gap: 22px;
+  --panel-pad: 24px;
+  --row-pad: 14px 16px;
+}
+
+/* THEME 1: LIQUID GLASS (CRYSTAL SKY-BLUE & SILK-WHITE) */
+body[data-theme="liquid"] {
+  --r-panel: 30px;
+  --r-card: 19px;
+  --blue: #0A84FF;
+  --blue-hover: #0070E0;
+  --blue-grad: linear-gradient(180deg, #2B9BFF 0%, #0A84FF 100%);
+  --blue-glow: rgba(10, 132, 255, 0.28);
+  --emerald: #16A34A;
+  --emerald-hover: #15803D;
+  --emerald-grad: linear-gradient(180deg, #22C55E 0%, #16A34A 100%);
+  --emerald-glow: rgba(22, 163, 74, 0.26);
+  --emerald-soft-bg: rgba(22, 163, 74, 0.13);
+  --emerald-soft-border: rgba(22, 163, 74, 0.34);
+  --emerald-soft-text: #15803D;
+
+  --bg-base: #92C7F5;
+  --bg-grad: linear-gradient(138deg, #B6D6F3 0%, #EFF7FF 28%, #64ACEE 54%, #92C7F5 74%, #E3F0FC 100%);
+  --text-1: #0B192C;
+  --text-2: #3F546E;
+  --text-3: #5E738E;
+
+  --t1-bg: rgba(255, 255, 255, 0.36);
+  --t1-blur: blur(30px) saturate(180%);
+  --t1-bt: rgba(255, 255, 255, 0.80);
+  --t1-bl: rgba(255, 255, 255, 0.80);
+  --t1-br: rgba(255, 255, 255, 0.56);
+  --t1-bb: rgba(255, 255, 255, 0.52);
+  --t1-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.25) 45%, rgba(255, 255, 255, 0.72) 100%);
+  --t1-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 18px 46px rgba(18, 62, 118, 0.11), 0 3px 10px rgba(18, 62, 118, 0.05);
+
+  --t2-bg: rgba(255, 255, 255, 0.46);
+  --t2-hover: rgba(255, 255, 255, 0.68);
+  --t2-pop: rgba(246, 251, 255, 0.90);
+  --t2-thumb: rgba(255, 255, 255, 0.92);
+  --t2-thumb-border: rgba(255, 255, 255, 0.98);
+  --t2-blur: blur(26px) saturate(190%);
+  --t2-bt: rgba(255, 255, 255, 0.84);
+  --t2-bl: rgba(255, 255, 255, 0.82);
+  --t2-br: rgba(255, 255, 255, 0.58);
+  --t2-bb: rgba(255, 255, 255, 0.52);
+  --t2-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 10px 26px rgba(18, 62, 118, 0.10), 0 2px 6px rgba(18, 62, 118, 0.05);
+  --glint: rgba(255, 255, 255, 0.68);
+
+  --row-bg: rgba(255, 255, 255, 0.38);
+  --row-hover: rgba(255, 255, 255, 0.60);
+  --row-active-bg: rgba(255, 255, 255, 0.58);
+  --row-border: rgba(255, 255, 255, 0.68);
+  --composer-bg: rgba(255, 255, 255, 0.40);
+  --composer-border: rgba(255, 255, 255, 0.72);
+  --chip-bg: rgba(255, 255, 255, 0.48);
+  --chip-hover: rgba(255, 255, 255, 0.76);
+  --chip-border: rgba(255, 255, 255, 0.74);
+  --input-bg: rgba(255, 255, 255, 0.56);
+  --input-border: rgba(255, 255, 255, 0.76);
+  --hairline: rgba(11, 25, 44, 0.08);
+  --dial-track: rgba(255, 255, 255, 0.62);
+  --dial-tick: rgba(11, 25, 44, 0.20);
+  --dial-tick-maj: rgba(11, 25, 44, 0.42);
+}
+
+/* THEME 2: MIDNIGHT GLASS (APPLE DARK LIQUID GLASS) */
+body[data-theme="midnight"] {
+  --blue: #0A84FF;
+  --blue-hover: #2E96FF;
+  --blue-grad: linear-gradient(180deg, #2D9CFF 0%, #0A84FF 100%);
+  --blue-glow: rgba(10, 132, 255, 0.38);
+  --emerald: #2E9E6B;
+  --emerald-hover: #38B27A;
+  --emerald-grad: linear-gradient(180deg, #34C77B 0%, #249A61 100%);
+  --emerald-glow: rgba(46, 158, 107, 0.30);
+  --emerald-soft-bg: rgba(34, 197, 94, 0.14);
+  --emerald-soft-border: rgba(52, 211, 153, 0.38);
+  --emerald-soft-text: #4ADE80;
+
+  --bg-base: #070B18;
+  --bg-grad: linear-gradient(155deg, #070B18 0%, #0D1B38 50%, #102447 100%);
+  --text-1: #F8FAFC;
+  --text-2: #CBD5E1;
+  --text-3: #94A3B8;
+
+  --t1-bg: rgba(14, 23, 44, 0.54);
+  --t1-blur: blur(32px) saturate(185%);
+  --t1-bt: rgba(255, 255, 255, 0.20);
+  --t1-bl: rgba(255, 255, 255, 0.14);
+  --t1-br: rgba(255, 255, 255, 0.08);
+  --t1-bb: rgba(255, 255, 255, 0.07);
+  --t1-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(140, 195, 255, 0.16) 100%);
+  --t1-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 22px 54px rgba(0, 0, 0, 0.50), 0 2px 10px rgba(0, 0, 0, 0.28);
+
+  --t2-bg: rgba(22, 34, 62, 0.54);
+  --t2-hover: rgba(32, 48, 84, 0.70);
+  --t2-pop: rgba(13, 21, 40, 0.94);
+  --t2-thumb: rgba(185, 218, 255, 0.20);
+  --t2-thumb-border: rgba(255, 255, 255, 0.22);
+  --t2-blur: blur(28px) saturate(195%);
+  --t2-bt: rgba(255, 255, 255, 0.24);
+  --t2-bl: rgba(255, 255, 255, 0.15);
+  --t2-br: rgba(0, 0, 0, 0.44);
+  --t2-bb: rgba(0, 0, 0, 0.50);
+  --t2-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.26);
+  --pop-shadow: 0 26px 64px rgba(0, 0, 0, 0.72), 0 4px 14px rgba(0, 0, 0, 0.42);
+  --glint: rgba(180, 215, 255, 0.24);
+
+  --row-bg: rgba(12, 19, 36, 0.52);
+  --row-hover: rgba(24, 36, 64, 0.72);
+  --row-active-bg: rgba(10, 132, 255, 0.15);
+  --row-border: rgba(255, 255, 255, 0.11);
+  --composer-bg: rgba(11, 18, 34, 0.56);
+  --composer-border: rgba(255, 255, 255, 0.12);
+  --chip-bg: rgba(255, 255, 255, 0.06);
+  --chip-hover: rgba(255, 255, 255, 0.13);
+  --chip-border: rgba(255, 255, 255, 0.12);
+  --input-bg: rgba(8, 14, 27, 0.64);
+  --input-border: rgba(255, 255, 255, 0.13);
+  --hairline: rgba(255, 255, 255, 0.10);
+  --dial-track: rgba(255, 255, 255, 0.10);
+  --dial-tick: rgba(255, 255, 255, 0.18);
+  --dial-tick-maj: rgba(255, 255, 255, 0.42);
+}
+
+/* THEME 3: GRAPHITE */
+body[data-theme="graphite"] {
+  --blue: #0A84FF;
+  --blue-hover: #2E96FF;
+  --blue-grad: linear-gradient(180deg, #2D9CFF 0%, #0A84FF 100%);
+  --blue-glow: rgba(10, 132, 255, 0.34);
+  --emerald: #2E9E6B;
+  --emerald-hover: #38B27A;
+  --emerald-grad: linear-gradient(180deg, #34C77B 0%, #249A61 100%);
+  --emerald-glow: rgba(46, 158, 107, 0.26);
+  --emerald-soft-bg: rgba(34, 197, 94, 0.14);
+  --emerald-soft-border: rgba(52, 211, 153, 0.34);
+  --emerald-soft-text: #4ADE80;
+
+  --bg-base: #141518;
+  --bg-grad: linear-gradient(160deg, #141518 0%, #1C1E23 100%);
+  --text-1: #F3F4F6;
+  --text-2: #A6ADB9;
+  --text-3: #78808E;
+
+  --t1-bg: rgba(34, 37, 44, 0.68);
+  --t1-bt: rgba(255, 255, 255, 0.15);
+  --t1-bl: rgba(255, 255, 255, 0.11);
+  --t1-br: rgba(255, 255, 255, 0.07);
+  --t1-bb: rgba(255, 255, 255, 0.06);
+  --t1-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(255, 255, 255, 0.10) 100%);
+  --t1-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 48px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.26);
+
+  --t2-bg: rgba(42, 46, 54, 0.60);
+  --t2-hover: rgba(56, 61, 72, 0.74);
+  --t2-pop: rgba(24, 27, 33, 0.96);
+  --t2-thumb: rgba(255, 255, 255, 0.16);
+  --t2-thumb-border: rgba(255, 255, 255, 0.18);
+  --t2-bt: rgba(255, 255, 255, 0.20);
+  --t2-bl: rgba(255, 255, 255, 0.13);
+  --t2-br: rgba(0, 0, 0, 0.45);
+  --t2-bb: rgba(0, 0, 0, 0.50);
+  --t2-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 30px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.26);
+  --pop-shadow: 0 26px 60px rgba(0, 0, 0, 0.68), 0 4px 14px rgba(0, 0, 0, 0.36);
+  --glint: rgba(255, 255, 255, 0.16);
+
+  --row-bg: rgba(26, 28, 34, 0.66);
+  --row-hover: rgba(40, 44, 52, 0.80);
+  --row-active-bg: rgba(10, 132, 255, 0.16);
+  --row-border: rgba(255, 255, 255, 0.10);
+  --composer-bg: rgba(22, 24, 30, 0.68);
+  --composer-border: rgba(255, 255, 255, 0.10);
+  --chip-bg: rgba(255, 255, 255, 0.06);
+  --chip-hover: rgba(255, 255, 255, 0.12);
+  --chip-border: rgba(255, 255, 255, 0.11);
+  --input-bg: rgba(16, 18, 22, 0.78);
+  --input-border: rgba(255, 255, 255, 0.13);
+  --hairline: rgba(255, 255, 255, 0.09);
+  --dial-track: rgba(255, 255, 255, 0.10);
+  --dial-tick: rgba(255, 255, 255, 0.18);
+  --dial-tick-maj: rgba(255, 255, 255, 0.36);
+}
+
+/* THEME 4: PAPER */
+body[data-theme="paper"] {
+  --blue: #007AFF;
+  --blue-hover: #0066D6;
+  --blue-grad: linear-gradient(180deg, #1E8BFF 0%, #007AFF 100%);
+  --blue-glow: rgba(0, 122, 255, 0.24);
+  --emerald: #238656;
+  --emerald-hover: #1D7249;
+  --emerald-grad: linear-gradient(180deg, #2FA36B 0%, #238656 100%);
+  --emerald-soft-bg: rgba(35, 134, 86, 0.10);
+  --emerald-soft-border: rgba(35, 134, 86, 0.30);
+  --emerald-soft-text: #1D7249;
+
+  --bg-base: #F5F3EE;
+  --bg-grad: linear-gradient(160deg, #F5F3EE 0%, #EFECE5 100%);
+  --text-1: #1C1917;
+  --text-2: #57534E;
+  --text-3: #78716C;
+
+  --t1-bg: #FFFFFF;
+  --t1-blur: none;
+  --t1-bt: #E5E2DA;
+  --t1-bl: #E5E2DA;
+  --t1-br: #E5E2DA;
+  --t1-bb: #DFDBD2;
+  --t1-rim: none;
+  --t1-shadow: 0 8px 24px rgba(28, 25, 23, 0.06), 0 1px 4px rgba(28, 25, 23, 0.04);
+
+  --t2-bg: rgba(255, 255, 255, 0.92);
+  --t2-hover: #FFFFFF;
+  --t2-pop: #FFFFFF;
+  --t2-thumb: #F0EDE6;
+  --t2-thumb-border: #DFDBD2;
+  --t2-blur: blur(14px);
+  --t2-bt: #E5E2DA;
+  --t2-bl: #E5E2DA;
+  --t2-br: #E5E2DA;
+  --t2-bb: #DBD7CD;
+  --t2-shadow: 0 6px 18px rgba(28, 25, 23, 0.07), 0 1px 3px rgba(28, 25, 23, 0.04);
+  --pop-shadow: 0 20px 48px rgba(28, 25, 23, 0.14), 0 4px 12px rgba(28, 25, 23, 0.06);
+  --glint: rgba(255, 255, 255, 0.45);
+
+  --row-bg: #FAF9F6;
+  --row-hover: #F3F1EC;
+  --row-active-bg: rgba(0, 122, 255, 0.07);
+  --row-border: #E5E2DA;
+  --composer-bg: #FAF9F6;
+  --composer-border: #E5E2DA;
+  --chip-bg: #FFFFFF;
+  --chip-hover: #F3F1EC;
+  --chip-border: #DDD9CF;
+  --input-bg: #FFFFFF;
+  --input-border: #D6D3CB;
+  --hairline: #E7E5E4;
+  --dial-track: rgba(28, 25, 23, 0.09);
+  --dial-tick: rgba(28, 25, 23, 0.18);
+  --dial-tick-maj: rgba(28, 25, 23, 0.36);
+}
+
+body[data-phase="break"] {
+  --accent: var(--emerald);
+  --accent-hover: var(--emerald-hover);
+  --accent-grad: var(--emerald-grad);
+  --accent-glow: var(--emerald-glow);
+}

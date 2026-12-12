@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Study">
+  <meta name="theme-color" id="metaThemeColor" content="#070B18">
+  <title>Study — iPadOS 26 Liquid Glass</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/app-icon.svg">
+  <link rel="apple-touch-icon" href="icons/app-icon.svg">
+
+  <!-- Modular Liquid Glass Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modes.css">
+</head>
+<body data-theme="midnight" data-mode="split" data-phase="focus" data-density="clean">
+  <!-- Background Mesh & 3 Soft Drifting Orbs -->
+  <div id="bgCanvas" aria-hidden="true">
+    <svg class="bg-silk" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="silk1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#EFF7FF" stop-opacity="0.78"></stop>
+          <stop offset="48%" stop-color="#64ACEE" stop-opacity="0.46"></stop>
+          <stop offset="100%" stop-color="#E3F0FC" stop-opacity="0.62"></stop>
+        </linearGradient>
+        <linearGradient id="silk2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"></stop>
+          <stop offset="52%" stop-color="#64ACEE" stop-opacity="0.42"></stop>
+          <stop offset="100%" stop-color="#92C7F5" stop-opacity="0.34"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M-80,190 C280,20 620,410 1020,170 C1260,30 1400,130 1540,80 L1540,560 C1220,690 920,390 580,570 C260,740 60,520 -80,610 Z" fill="url(#silk1)"></path>
+      <path d="M-60,610 C310,420 680,770 1060,500 C1280,350 1430,440 1540,380 L1540,960 L-60,960 Z" fill="url(#silk2)"></path>
+    </svg>
+    <div id="orb1" class="orb"></div>
+    <div id="orb2" class="orb"></div>
+    <div id="orb3" class="orb"></div>
+  </div>
+
+  <!-- Top-Edge Safe-Area Guard (Suppresses iPadOS 26 Top Scroll-Edge Blur Bleed) -->
+  <div id="topSafeGuard" class="top-safe-guard" aria-hidden="true"></div>
+
+  <!-- Safe-Area Native iPadOS Shell -->
+  <div class="app-shell">
+    <!-- Top Floating Toolbar -->
+    <header class="topbar">
+      <div class="brand-pill liquid-pill">
+        <div class="app-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <span class="brand-title">Study</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span id="topClock" class="brand-clock tabular">--:--</span>
+      </div>
+
+      <nav id="modeSwitcher" class="mode-switcher liquid-pill seg-track" aria-label="View Mode">
+        <span id="modeSlider" class="seg-slider" aria-hidden="true"></span>
+        <button type="button" class="mode-btn active" data-action="set-mode" data-mode="split">Split</button>
+        <button type="button" class="mode-btn" data-action="set-mode" data-mode="focus">Focus</button>
+        <button type="button" class="mode-btn" data-action="set-mode" data-mode="clock">Clock</button>
+        <button type="button" class="mode-btn" data-action="set-mode" data-mode="blackout">Blackout</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button type="button" id="brownQuickBtn" class="pill-btn liquid-pill" data-action="toggle-brown" title="Quick Brown Noise (A)">
+          <span class="wave-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>Brown Noise</span>
+        </button>
+
+        <div class="popover-wrap">
+          <button type="button" class="pill-btn liquid-pill" data-action="toggle-popover" data-target="audioPopover">
+            <svg class="icon sm" viewBox="0 0 24 24"><path d="M2 12h2l2-5 4 10 4-14 3 11 2-2h3"></path></svg>
+            <span>Audio</span>
+          </button>
+          <div id="audioPopover" class="popover" role="dialog" aria-label="Audio Settings">
+            <span class="pop-label">Focus Soundscape</span>
+            <div class="audio-grid">
+              <button type="button" class="audio-btn pill-blue" data-action="set-sound" data-sound="off">Off</button>
+              <button type="button" class="audio-btn" data-action="set-sound" data-sound="brown">Brown Noise</button>
+              <button type="button" class="audio-btn" data-action="set-sound" data-sound="rain">Soft Rain</button>
+              <button type="button" class="audio-btn" data-action="set-sound" data-sound="hum">Warm Hum</button>
+            </div>
+            <div class="vol-row">
+              <span>Volume</span>
+              <input type="range" id="volSlider" min="0" max="100" value="40" aria-label="Volume">
+              <span id="volVal" class="tabular">40%</span>
+            </div>
+            <div class="pop-sep"></div>
+            <label class="toggle-row">
+              <span>Completion Chime</span>
+              <input type="checkbox" id="chimeToggle" checked>
+            </label>
+            <button type="button" class="menu-btn" data-action="test-chime">
+              <span>Test Chime</span>
+              <span class="menu-hint">Bowl</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="popover-wrap">
+          <button type="button" class="pill-btn liquid-pill" data-action="toggle-popover" data-target="appearancePopover">
+            <svg class="icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+            <span id="themeBtnLabel">Midnight Glass</span>
+          </button>
+          <div id="appearancePopover" class="popover" role="dialog" aria-label="Appearance Settings">
+            <span class="pop-label">Appearance</span>
+            <div class="theme-grid">
+              <button type="button" class="theme-card" data-action="set-theme" data-theme="liquid">
+                <div class="swatch sw-liquid"><div class="swatch-bar"></div><div class="swatch-cols"><span></span><span></span></div></div>
+                <div class="theme-row"><span>Liquid Glass</span><span class="theme-check">✓</span></div>
+              </button>
+              <button type="button" class="theme-card selected" data-action="set-theme" data-theme="midnight">
+                <div class="swatch sw-midnight"><div class="swatch-bar"></div><div class="swatch-cols"><span></span><span></span></div></div>
+                <div class="theme-row"><span>Midnight Glass</span><span class="theme-check">✓</span></div>
+              </button>
+              <button type="button" class="theme-card" data-action="set-theme" data-theme="graphite">
+                <div class="swatch sw-graphite"><div class="swatch-bar"></div><div class="swatch-cols"><span></span><span></span></div></div>
+                <div class="theme-row"><span>Graphite</span><span class="theme-check">✓</span></div>
+              </button>
+              <button type="button" class="theme-card" data-action="set-theme" data-theme="paper">
+                <div class="swatch sw-paper"><div class="swatch-bar"></div><div class="swatch-cols"><span></span><span></span></div></div>
+                <div class="theme-row"><span>Paper</span><span class="theme-check">✓</span></div>
+              </button>
+            </div>
+            <div class="pop-sep"></div>
+            <span class="pop-label">Layout Density</span>
+            <div class="seg-mini">
+              <button type="button" class="active" data-action="set-density" data-density="clean">Clean</button>
+              <button type="button" data-action="set-density" data-density="classic">Classic</button>
+            </div>
+            <div class="pop-sep"></div>
+            <button type="button" class="menu-btn" data-action="export-backup">
+              <span>Export Backup (.json)</span>
+              <span class="menu-hint">↓</span>
+            </button>
+            <button type="button" class="menu-btn" data-action="import-backup">
+              <span>Restore Backup (.json)</span>
+              <span class="menu-hint">↑</span>
+            </button>
+            <input type="file" id="importBackupInput" accept="application/json,.json" hidden>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace (Split & Focus) -->
+    <main class="workspace">
+      <!-- Left Card: Live Timer -->
+      <section class="timer-panel glass-panel" aria-label="Live Timer">
+        <div class="timer-top">
+          <div class="timer-top-left">
+            <span id="phaseBadge" class="phase-pill pill-blue">FOCUS</span>
+            <button type="button" class="subject-pill" data-action="cycle-subject" title="Click to switch subject">
+              <span id="activeSubjDot" class="dot" style="background:#007AFF;"></span>
+              <span id="activeSubjLabel">Math</span>
+            </button>
+          </div>
+          <span id="finishesTop" class="finishes-top tabular">Finishes --:--</span>
+        </div>
+
+        <div class="target-head">
+          <div id="activeTargetTitle" class="target-title" contenteditable="true" spellcheck="false" title="Click to edit title"></div>
+          <div id="activeTargetDetails" class="target-sub" contenteditable="true" spellcheck="false" title="Click to edit goal"></div>
+        </div>
+
+        <div class="dial-box">
+          <div class="dial-wrap">
+            <svg class="dial-svg" viewBox="0 0 260 260" aria-hidden="true">
+              <g id="dialTicks"></g>
+              <circle class="dial-track" cx="130" cy="130" r="114"></circle>
+              <circle id="dialArc" class="dial-arc" cx="130" cy="130" r="114"></circle>
+            </svg>
+            <div class="dial-center">
+              <div id="timerDigits" class="timer-digits tabular">60:00</div>
+              <div id="dialPct" class="dial-pct tabular">Ready · 0%</div>
+              <div id="dialSpan" class="dial-span tabular">--:-- &rarr; --:--</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <div id="quickDurRow" class="dur-row liquid-pill" role="group" aria-label="Quick Duration">
+            <button type="button" class="dur-pill tabular" data-action="quick-dur" data-mins="25">25m</button>
+            <button type="button" class="dur-pill tabular" data-action="quick-dur" data-mins="45">45m</button>
+            <button type="button" class="dur-pill tabular" data-action="quick-dur" data-mins="60">60m</button>
+            <button type="button" class="dur-pill tabular" data-action="quick-dur" data-mins="90">90m</button>
+          </div>
+
+          <div class="dock liquid-pill">
+            <button type="button" class="dock-btn" data-action="reset-timer" title="Reset (R)" aria-label="Reset">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+            </button>
+            <button type="button" id="playBtn" class="dock-play pill-accent" data-action="toggle-timer" title="Start / Pause (Space)">
+              <svg id="playIcon" class="icon sm" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4" fill="currentColor" stroke="none"></polygon></svg>
+              <span id="playLabel">Start</span>
+            </button>
+            <button type="button" class="dock-btn tabular" data-action="add-five" title="Add 5 Minutes">+5m</button>
+            <button type="button" class="dock-btn" data-action="complete-next" title="Complete &amp; Next (N)" aria-label="Complete and Next">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact Interactive Checkpoints -->
+        <div class="cp-section">
+          <button type="button" class="cp-toggle" data-action="toggle-cp">
+            <span id="cpToggleLabel">Checkpoints (0/0)</span>
+            <span id="cpChevron">▾</span>
+          </button>
+          <div id="cpBody" class="cp-body">
+            <div id="cpList" class="cp-list"></div>
+            <div class="cp-add-row">
+              <input type="text" id="cpInput" class="cp-input" placeholder="+ Add checkpoint..." maxlength="60">
+              <button type="button" class="mini-pill pill-blue" data-action="add-cp">Add</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Card: Multi-Day Real-Clock Schedule & Notes -->
+      <section class="planner-panel glass-panel" aria-label="Study Planner">
+        <div class="planner-head">
+          <div id="tabGroup" class="tab-group seg-track" role="tablist">
+            <span id="tabSlider" class="seg-slider" aria-hidden="true"></span>
+            <button type="button" class="tab-btn active" data-action="set-tab" data-tab="schedule">Schedule</button>
+            <button type="button" class="tab-btn" data-action="set-tab" data-tab="notes">Notes</button>
+          </div>
+
+          <div class="head-right">
+            <span id="summaryChip" class="summary-chip tabular">0 blocks</span>
+            <button type="button" id="nowBtn" class="mini-pill pill-blue" data-action="anchor-now" title="Anchor schedule to current time">Now</button>
+            <input type="time" id="customTimeInput" class="time-input tabular" value="19:00" aria-label="Custom start time">
+            <div class="popover-wrap">
+              <button type="button" class="more-btn" data-action="toggle-popover" data-target="morePopover" aria-label="Plan Tools">•••</button>
+              <div id="morePopover" class="popover" role="dialog" aria-label="Plan Tools">
+                <span class="pop-label">Starter Templates</span>
+                <button type="button" class="menu-btn" data-action="load-template" data-tpl="stem"><span>STEM Deep Day</span><span class="menu-hint">135m</span></button>
+                <button type="button" class="menu-btn" data-action="load-template" data-tpl="exam"><span>Exam Sprint</span><span class="menu-hint">150m</span></button>
+                <button type="button" class="menu-btn" data-action="load-template" data-tpl="humanities"><span>Humanities &amp; Essay</span><span class="menu-hint">120m</span></button>
+                <button type="button" class="menu-btn" data-action="load-template" data-tpl="light"><span>Light Review</span><span class="menu-hint">75m</span></button>
+                <div class="pop-sep"></div>
+                <button type="button" class="menu-btn" data-action="dup-tomorrow">Duplicate to Tomorrow</button>
+                <button type="button" class="menu-btn" data-action="copy-plan-link">Copy Share Link (#plan=...)</button>
+                <button type="button" class="menu-btn" data-action="export-ics">Export .ICS Calendar</button>
+                <button type="button" class="menu-btn danger" data-action="clear-day">Clear Day</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Schedule Pane -->
+        <div id="schedulePane" class="pane active">
+          <div class="day-strip">
+            <button type="button" class="icon-btn" data-action="shift-window" data-delta="-1" aria-label="Previous Days">‹</button>
+            <div id="dayScroll" class="day-scroll"></div>
+            <button type="button" class="icon-btn" data-action="shift-window" data-delta="1" aria-label="Next Days">›</button>
+            <div class="date-pick-wrap" title="Jump to any date">
+              <button type="button" class="icon-btn date-pick-btn" aria-label="Pick Date">
+                <svg class="icon sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2.5"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </button>
+              <input type="date" id="datePicker" aria-label="Jump to date">
+            </div>
+          </div>
+
+          <div id="timeline" class="timeline" role="list"></div>
+
+          <!-- Compact Bottom-Left "+ Add Study Block" Pill Trigger -->
+          <div class="composer-bar">
+            <button type="button" id="composerToggleBtn" class="composer-trigger pill-blue" data-action="open-composer" aria-haspopup="dialog" aria-expanded="false" aria-controls="composerModal">
+              <span aria-hidden="true">+</span>
+              <span>Add Study Block</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Notes Pane -->
+        <div id="notesPane" class="pane">
+          <div class="notes-box">
+            <div class="notes-bar">
+              <span id="notesCount" class="tabular">0 words</span>
+              <div class="notes-actions">
+                <button type="button" class="mini-pill" data-action="copy-notes">Copy Notes</button>
+                <button type="button" class="mini-pill" data-action="clear-notes">Clear</button>
+              </div>
+            </div>
+            <textarea id="notesArea" placeholder="Write formulas, key ideas, or questions for this day..."></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Centered Apple Liquid Glass "Add Study Block" Modal Sheet -->
+  <div id="composerModal" class="composer-modal" role="dialog" aria-modal="true" aria-labelledby="composerModalTitle" aria-hidden="true">
+    <div id="composerCard" class="composer-sheet">
+      <div class="composer-head">
+        <h2 id="composerModalTitle" class="composer-heading">Add Study Block</h2>
+        <button type="button" class="comp-close-btn" data-action="close-composer" aria-label="Close">✕</button>
+      </div>
+
+      <div class="composer-body">
+        <div id="compSubjPicker" class="subj-picker" role="radiogroup" aria-label="Subject"></div>
+        <input type="text" id="compOtherSubj" class="comp-field" placeholder="Custom subject name..." maxlength="26" style="display:none;">
+
+        <div class="composer-inputs">
+          <input type="text" id="compTitle" class="comp-field" placeholder="Topic / Past Paper (e.g. Organic Mechanisms)" maxlength="90">
+          <input type="text" id="compDetails" class="comp-field" placeholder="Target goal (optional)" maxlength="120">
+        </div>
+
+        <div class="dur-row-modal">
+          <label for="compMins" class="dur-row-label">Duration (mins)</label>
+          <div class="comp-min-box">
+            <input type="number" id="compMins" class="tabular" min="5" max="180" value="45" inputmode="numeric">
+          </div>
+        </div>
+
+        <label class="autobreak-check-row">
+          <input type="checkbox" id="compAutoBrkCheck" checked>
+          <span id="compAutoBrkText" class="tabular">Include proportional recovery break (~20%)</span>
+        </label>
+
+        <button type="button" class="add-block-btn pill-blue" data-action="add-block">Save Block</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto-Hiding Desk Clock Overlay -->
+  <section id="clockView" aria-label="Desk Clock">
+    <div id="clockDate" class="clock-date"></div>
+    <div class="clock-time tabular">
+      <span id="clockHM" class="clock-hm">10:00</span>
+      <span id="clockSS" class="clock-ss">:00</span>
+      <span id="clockAMPM" class="clock-ampm">AM</span>
+    </div>
+    <div class="clock-dock liquid-pill">
+      <button type="button" id="clockSecBtn" class="clock-pill" data-action="clock-sec">Seconds</button>
+      <button type="button" id="clock24Btn" class="clock-pill" data-action="clock-24h">12H</button>
+      <button type="button" id="clockGlassBtn" class="clock-pill" data-action="clock-glass">Glass Digits</button>
+      <button type="button" id="clockBlackBtn" class="clock-pill" data-action="clock-black">OLED Black</button>
+      <button type="button" class="clock-pill active" data-action="set-mode" data-mode="split">Back to Split</button>
+    </div>
+  </section>
+
+  <!-- Pure #000000 OLED Blackout Overlay -->
+  <section id="blackoutView" aria-label="Blackout OLED Mode">
+    <svg class="bo-arc" viewBox="0 0 300 300" aria-hidden="true">
+      <circle class="bo-track" cx="150" cy="150" r="132"></circle>
+      <circle id="boArcFill" class="bo-fill" cx="150" cy="150" r="132"></circle>
+    </svg>
+    <div class="bo-bar-track" aria-hidden="true"><div id="boBarFill" class="bo-bar-fill"></div></div>
+    <div id="boDock" class="bo-dock">
+      <button type="button" class="bo-btn active" data-action="bo-style" data-style="arc">Arc</button>
+      <button type="button" class="bo-btn" data-action="bo-style" data-style="bar">Bar</button>
+      <span class="bo-sep"></span>
+      <button type="button" id="boPlayBtn" class="bo-btn" data-action="bo-toggle">Play</button>
+      <span class="bo-sep"></span>
+      <button type="button" class="bo-btn" data-action="exit-bo">Exit</button>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button type="button" id="toastUndoBtn" class="toast-undo" data-action="undo-notes" style="display:none;">Undo</button>
+  </div>
+
+  <!-- Modular Scripts (deferred classic scripts work on both file:// and HTTPS) -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/state.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

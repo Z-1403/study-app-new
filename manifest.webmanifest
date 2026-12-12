@@ -1,0 +1,18 @@
+{
+  "name": "Study \u2014 iPadOS 26 Liquid Glass",
+  "short_name": "Study",
+  "description": "Focus timer, real-clock study planner, desk clock, and OLED blackout companion designed for iPadOS 26.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070B18",
+  "theme_color": "#070B18",
+  "icons": [
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
